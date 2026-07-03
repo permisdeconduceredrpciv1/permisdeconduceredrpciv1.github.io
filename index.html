@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SERVICIU PERMIS DE CONDUCERE RO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f2b4a;
+            --primary-light: #1a3f64;
+            --secondary: #f4c430;
+            --accent: #c8102e;
+            --gold: #d4a017;
+            --white: #ffffff;
+            --light-bg: #f4f7fc;
+            --gray: #6b7a8f;
+            --gray-light: #e9edf2;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 45px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--light-bg);
+            color: #1a2a3a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--secondary);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(244, 196, 48, 0.35);
+            letter-spacing: 0.3px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(244, 196, 48, 0.45);
+            background: #e6b82e;
+        }
+        .btn-primary i {
+            font-size: 1.2rem;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+        }
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45);
+            background: #1da85c;
+        }
+        .btn-whatsapp i {
+            font-size: 1.3rem;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 10px 24px;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .header-brand .flag {
+            display: flex;
+            gap: 3px;
+            font-size: 2rem;
+            line-height: 1;
+        }
+        .header-brand .flag span {
+            display: inline-block;
+            width: 28px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        .header-brand .flag .blue {
+            background: #002b7f;
+        }
+        .header-brand .flag .yellow {
+            background: #f4c430;
+        }
+        .header-brand .flag .red {
+            background: #c8102e;
+        }
+        .header-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+        .header-title span {
+            color: var(--secondary);
+        }
+        .header-title .small {
+            font-weight: 400;
+            font-size: 0.7rem;
+            opacity: 0.7;
+            display: block;
+            letter-spacing: 0.5px;
+        }
+        .header-phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        .header-phone:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+        .header-phone i {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+        .header-phone a {
+            color: #fff;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #fff;
+            padding: 70px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(244, 196, 48, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(200, 16, 46, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            letter-spacing: -1px;
+        }
+        .hero-content h1 .highlight {
+            color: var(--secondary);
+            position: relative;
+        }
+        .hero-content p {
+            font-size: 1.15rem;
+            opacity: 0.85;
+            max-width: 500px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .hero-buttons .btn-primary {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+        .hero-buttons .btn-outline {
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #fff;
+        }
+        .hero-buttons .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 30px 25px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .hero-stats .stat-item {
+            text-align: center;
+        }
+        .hero-stats .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: block;
+            line-height: 1.2;
+        }
+        .hero-stats .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.75;
+            margin-top: 2px;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+        .section-title h2 span {
+            color: var(--accent);
+        }
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 8px auto 0;
+        }
+        .section-title .line {
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 4px;
+            margin: 12px auto 0;
+        }
+
+        /* ===== CATEGORIES ===== */
+        .categories {
+            padding: 70px 0 80px;
+        }
+        .category-group {
+            margin-bottom: 50px;
+        }
+        .category-group-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--gray-light);
+        }
+        .category-group-header .group-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .category-group-header .group-icon.a {
+            background: #c8102e;
+        }
+        .category-group-header .group-icon.b {
+            background: #002b7f;
+        }
+        .category-group-header .group-icon.c {
+            background: #d4a017;
+        }
+        .category-group-header .group-icon.d {
+            background: #1a7a5a;
+        }
+        .category-group-header .group-icon.other {
+            background: #6b4f8a;
+        }
+        .category-group-header h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .category-group-header .group-sub {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 400;
+            margin-left: 4px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 24px 18px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary);
+        }
+        .category-card .logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .category-card .logo.a {
+            background: linear-gradient(135deg, #c8102e, #e31b23);
+        }
+        .category-card .logo.b {
+            background: linear-gradient(135deg, #002b7f, #1a4f8a);
+        }
+        .category-card .logo.c {
+            background: linear-gradient(135deg, #d4a017, #f4c430);
+            color: #1a2a3a;
+        }
+        .category-card .logo.d {
+            background: linear-gradient(135deg, #1a7a5a, #2a9a7a);
+        }
+        .category-card .logo.other {
+            background: linear-gradient(135deg, #6b4f8a, #8b6faa);
+        }
+        .category-card .logo .emoji {
+            font-size: 2rem;
+            line-height: 1;
+        }
+        .category-card .cat-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.3px;
+        }
+        .category-card .cat-desc {
+            font-size: 0.78rem;
+            color: var(--gray);
+            margin: 4px 0 14px;
+            line-height: 1.4;
+            min-height: 36px;
+        }
+        .category-card .btn-get {
+            background: #25D366;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+            margin-top: auto;
+        }
+        .category-card .btn-get:hover {
+            background: #1da85c;
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+        }
+        .category-card .btn-get i {
+            font-size: 1rem;
+        }
+
+        /* ===== INFO SECTION ===== */
+        .info-section {
+            background: var(--primary);
+            color: #fff;
+            padding: 70px 0 60px;
+        }
+        .info-section .section-title h2 {
+            color: #fff;
+        }
+        .info-section .section-title h2 span {
+            color: var(--secondary);
+        }
+        .info-section .section-title p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .info-section .section-title .line {
+            background: var(--secondary);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 10px;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+        }
+        .info-card:hover {
+            background: rgba(255, 255, 255, 0.10);
+            transform: translateY(-4px);
+        }
+        .info-card .info-icon {
+            font-size: 2.6rem;
+            color: var(--secondary);
+            margin-bottom: 14px;
+        }
+        .info-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .info-card p {
+            font-size: 0.95rem;
+            opacity: 0.75;
+            line-height: 1.5;
+        }
+
+        /* ===== WHY US ===== */
+        .why-section {
+            padding: 70px 0 60px;
+            background: #fff;
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .why-item {
+            text-align: center;
+            padding: 28px 20px;
+            border-radius: var(--radius);
+            background: var(--light-bg);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        .why-item:hover {
+            border-color: var(--secondary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+        .why-item .why-icon {
+            font-size: 2.4rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        .why-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .why-item p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #0a1a2a;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 0 24px;
+            border-top: 3px solid var(--secondary);
+        }
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            text-align: center;
+        }
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .footer-brand .flag-small {
+            display: flex;
+            gap: 2px;
+        }
+        .footer-brand .flag-small span {
+            width: 22px;
+            height: 16px;
+            border-radius: 2px;
+        }
+        .footer-brand .flag-small .blue {
+            background: #002b7f;
+        }
+        .footer-brand .flag-small .yellow {
+            background: #f4c430;
+        }
+        .footer-brand .flag-small .red {
+            background: #c8102e;
+        }
+        .footer-brand span {
+            color: var(--secondary);
+        }
+        .footer-phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            color: #fff;
+            font-weight: 600;
+        }
+        .footer-phone i {
+            color: var(--secondary);
+        }
+        .footer-phone a {
+            color: #fff;
+            transition: var(--transition);
+        }
+        .footer-phone a:hover {
+            color: var(--secondary);
+        }
+        .footer-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        .footer-copy {
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+        .footer-copy a {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .header-brand {
+                flex-direction: column;
+                align-items: center;
+            }
+            .header-title {
+                font-size: 1.1rem;
+            }
+            .header-phone {
+                font-size: 0.85rem;
+                padding: 6px 14px;
+            }
+            .hero {
+                padding: 50px 0 40px;
+            }
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                padding: 20px 16px;
+            }
+            .hero-stats .stat-number {
+                font-size: 1.6rem;
+            }
+            .hero-stats .stat-label {
+                font-size: 0.75rem;
+            }
+            .category-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 14px;
+            }
+            .category-card {
+                padding: 18px 12px 16px;
+            }
+            .category-card .logo {
+                width: 56px;
+                height: 56px;
+                font-size: 1.5rem;
+            }
+            .category-card .logo .emoji {
+                font-size: 1.5rem;
+            }
+            .category-card .cat-name {
+                font-size: 1.1rem;
+            }
+            .section-title h2 {
+                font-size: 1.7rem;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .why-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+            .category-group-header h3 {
+                font-size: 1.3rem;
+            }
+            .category-group-header .group-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 1.1rem;
+            }
+            .btn-primary,
+            .btn-whatsapp {
+                font-size: 0.85rem;
+                padding: 10px 22px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-outline {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .category-card .cat-desc {
+                font-size: 0.7rem;
+                min-height: 28px;
+            }
+            .category-card .btn-get {
+                font-size: 0.75rem;
+                padding: 8px 12px;
+            }
+            .why-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .why-item {
+                padding: 18px 12px;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+                padding: 16px 12px;
+            }
+            .hero-stats .stat-number {
+                font-size: 1.3rem;
+            }
+            .footer-brand {
+                font-size: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* ===== SCROLL ANIMATION ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== WHATSAPP FLOATING ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            background: #25D366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 6px 28px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            animation: pulse-wa 2s infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.10) rotate(-6deg);
+            box-shadow: 0 10px 40px rgba(37, 211, 102, 0.5);
+        }
+        @keyframes pulse-wa {
+            0%,
+            100% {
+                box-shadow: 0 6px 28px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 6px 40px rgba(37, 211, 102, 0.65);
+            }
+        }
+        .whatsapp-float .tooltip {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+            pointer-events: none;
+            box-shadow: var(--shadow);
+        }
+        .whatsapp-float:hover .tooltip {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .whatsapp-float .tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 22px;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid var(--primary);
+        }
+
+        @media (max-width: 480px) {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.6rem;
+                bottom: 18px;
+                right: 18px;
+            }
+            .whatsapp-float .tooltip {
+                display: none;
+            }
+        }
+
+        .anchor-offset {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="top">
+        <div class="container header-inner">
+            <div class="header-brand">
+                <div class="flag">
+                    <span class="blue"></span>
+                    <span class="yellow"></span>
+                    <span class="red"></span>
+                </div>
+                <div class="header-title">
+                    SERVICIU PERMIS DE CONDUCERE <span>RO</span>
+                    <span class="small">🇷🇴 Autorizații Auto Oficiale</span>
+                </div>
+            </div>
+            <div class="header-phone">
+                <i class="fas fa-phone-alt"></i>
+                <a href="tel:+40762532022">+40 762 532 022</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="acasa">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>
+                        Obține permisul de conducere<br />
+                        <span class="highlight">legal și rapid</span> în România
+                    </h1>
+                    <p>
+                        Serviciu profesionist de încredere pentru obținerea permiselor
+                        de conducere din toate categoriile. Documente 100% legale,
+                        proces simplificat și asistență personalizată.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#categorii" class="btn-primary">
+                            <i class="fas fa-list"></i> Vezi categorii
+                        </a>
+                        <a href="#informatii" class="btn-outline">
+                            <i class="fas fa-info-circle"></i> Informații necesare
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="12">0</span>
+                        <span class="stat-label">Ani de experiență</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="8500">0</span>
+                        <span class="stat-label">Clienți mulțumiți</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="98">0</span>
+                        <span class="stat-label">% Rată de succes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="categories anchor-offset" id="categorii">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2>Categorii de <span>Permise</span></h2>
+                <p>Alege categoria de permis de conducere de care ai nevoie</p>
+                <div class="line"></div>
+            </div>
+
+            <!-- ===== GRUP A (ordine: A1, A2, A) ===== -->
+            <div class="category-group fade-up">
+                <div class="category-group-header">
+                    <div class="group-icon a">A</div>
+                    <h3>Categoria A <span class="group-sub">– Motociclete</span></h3>
+                </div>
+                <div class="category-grid" data-group="A">
+                    <div class="category-card" data-category="A1">
+                        <div class="logo a"><span class="emoji">🏍️</span></div>
+                        <div class="cat-name">A1</div>
+                        <div class="cat-desc">Motocicletă ≤ 125 cm³</div>
+                        <button class="btn-get" data-category="A1">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="A2">
+                        <div class="logo a"><span class="emoji">🏍️</span></div>
+                        <div class="cat-name">A2</div>
+                        <div class="cat-desc">Motocicletă ≤ 35 kW</div>
+                        <button class="btn-get" data-category="A2">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="A">
+                        <div class="logo a"><span class="emoji">🏍️</span></div>
+                        <div class="cat-name">A</div>
+                        <div class="cat-desc">Motocicletă nelimitat</div>
+                        <button class="btn-get" data-category="A">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== GRUP B (ordine: BE, B1, B) ===== -->
+            <div class="category-group fade-up">
+                <div class="category-group-header">
+                    <div class="group-icon b">B</div>
+                    <h3>Categoria B <span class="group-sub">– Autoturisme</span></h3>
+                </div>
+                <div class="category-grid" data-group="B">
+                    <div class="category-card" data-category="BE">
+                        <div class="logo b"><span class="emoji">🚗</span></div>
+                        <div class="cat-name">BE</div>
+                        <div class="cat-desc">Autoturism cu remorcă</div>
+                        <button class="btn-get" data-category="BE">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="B1">
+                        <div class="logo b"><span class="emoji">🚗</span></div>
+                        <div class="cat-name">B1</div>
+                        <div class="cat-desc">Vehicul cu 4 roți (ușor)</div>
+                        <button class="btn-get" data-category="B1">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="B">
+                        <div class="logo b"><span class="emoji">🚗</span></div>
+                        <div class="cat-name">B</div>
+                        <div class="cat-desc">Autoturism</div>
+                        <button class="btn-get" data-category="B">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== GRUP C (ordine: C1E, CE, C1, C) ===== -->
+            <div class="category-group fade-up">
+                <div class="category-group-header">
+                    <div class="group-icon c">C</div>
+                    <h3>Categoria C <span class="group-sub">– Camioane</span></h3>
+                </div>
+                <div class="category-grid" data-group="C">
+                    <div class="category-card" data-category="C1E">
+                        <div class="logo c"><span class="emoji">🚛</span></div>
+                        <div class="cat-name">C1E</div>
+                        <div class="cat-desc">Camion (ușor) cu remorcă</div>
+                        <button class="btn-get" data-category="C1E">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="CE">
+                        <div class="logo c"><span class="emoji">🚛</span></div>
+                        <div class="cat-name">CE</div>
+                        <div class="cat-desc">Camion cu remorcă</div>
+                        <button class="btn-get" data-category="CE">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="C1">
+                        <div class="logo c"><span class="emoji">🚛</span></div>
+                        <div class="cat-name">C1</div>
+                        <div class="cat-desc">Camion (ușor)</div>
+                        <button class="btn-get" data-category="C1">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="C">
+                        <div class="logo c"><span class="emoji">🚛</span></div>
+                        <div class="cat-name">C</div>
+                        <div class="cat-desc">Camion</div>
+                        <button class="btn-get" data-category="C">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== GRUP D (ordine: D, D1E, DE, D1) ===== -->
+            <div class="category-group fade-up">
+                <div class="category-group-header">
+                    <div class="group-icon d">D</div>
+                    <h3>Categoria D <span class="group-sub">– Autobuze</span></h3>
+                </div>
+                <div class="category-grid" data-group="D">
+                    <div class="category-card" data-category="D">
+                        <div class="logo d"><span class="emoji">🚌</span></div>
+                        <div class="cat-name">D</div>
+                        <div class="cat-desc">Autobuz</div>
+                        <button class="btn-get" data-category="D">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="D1E">
+                        <div class="logo d"><span class="emoji">🚌</span></div>
+                        <div class="cat-name">D1E</div>
+                        <div class="cat-desc">Autobuz (ușor) cu remorcă</div>
+                        <button class="btn-get" data-category="D1E">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="DE">
+                        <div class="logo d"><span class="emoji">🚌</span></div>
+                        <div class="cat-name">DE</div>
+                        <div class="cat-desc">Autobuz cu remorcă</div>
+                        <button class="btn-get" data-category="DE">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="D1">
+                        <div class="logo d"><span class="emoji">🚌</span></div>
+                        <div class="cat-name">D1</div>
+                        <div class="cat-desc">Autobuz (ușor)</div>
+                        <button class="btn-get" data-category="D1">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== GRUP ALTELE (ordine: AM, L, T) ===== -->
+            <div class="category-group fade-up">
+                <div class="category-group-header">
+                    <div class="group-icon other">●</div>
+                    <h3>Alte Categorii <span class="group-sub">– Speciale</span></h3>
+                </div>
+                <div class="category-grid" data-group="OTHER">
+                    <div class="category-card" data-category="AM">
+                        <div class="logo other"><span class="emoji">🛵</span></div>
+                        <div class="cat-name">AM</div>
+                        <div class="cat-desc">Scooter / Moped</div>
+                        <button class="btn-get" data-category="AM">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="L">
+                        <div class="logo other"><span class="emoji">🚜</span></div>
+                        <div class="cat-name">L</div>
+                        <div class="cat-desc">Tractor agricol</div>
+                        <button class="btn-get" data-category="L">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                    <div class="category-card" data-category="T">
+                        <div class="logo other"><span class="emoji">🚋</span></div>
+                        <div class="cat-name">T</div>
+                        <div class="cat-desc">Tramvai</div>
+                        <button class="btn-get" data-category="T">
+                            <i class="fab fa-whatsapp"></i> Obține acest permis
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== INFO SECTION ===== -->
+    <section class="info-section anchor-offset" id="informatii">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2>Informații <span>Personale</span> Necesare</h2>
+                <p>Pentru cererea dumneavoastră de permis, pregătiți următoarele documente</p>
+                <div class="line"></div>
+            </div>
+            <div class="info-grid">
+                <div class="info-card fade-up">
+                    <div class="info-icon"><i class="fas fa-id-card"></i></div>
+                    <h4>✅ Poză carte de identitate</h4>
+                    <p>O fotografie clară a cărții de identitate (CI) sau a pașaportului.</p>
+                </div>
+                <div class="info-card fade-up">
+                    <div class="info-icon"><i class="fas fa-camera"></i></div>
+                    <h4>✅ Poză 4×4</h4>
+                    <p>O fotografie recentă de tip pașaport, format 4×4 cm, pe fond alb.</p>
+                </div>
+                <div class="info-card fade-up">
+                    <div class="info-icon"><i class="fas fa-pen-fancy"></i></div>
+                    <h4>✅ Semnătură pe hârtie</h4>
+                    <p>Semnătura dumneavoastră scrisă de mână pe o foaie albă.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHY US ===== -->
+    <section class="why-section" id="despre">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2>De ce să <span>alegem</span> noi?</h2>
+                <p>Experiență, seriozitate și rezultate garantate</p>
+                <div class="line"></div>
+            </div>
+            <div class="why-grid">
+                <div class="why-item fade-up">
+                    <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>100% Legal</h4>
+                    <p>Documente autentice și procese conforme cu legislația</p>
+                </div>
+                <div class="why-item fade-up">
+                    <div class="why-icon"><i class="fas fa-clock"></i></div>
+                    <h4>Rapid & Eficient</h4>
+                    <p>Obțineți permisul în cel mai scurt timp posibil</p>
+                </div>
+                <div class="why-item fade-up">
+                    <div class="why-icon"><i class="fas fa-user-tie"></i></div>
+                    <h4>Asistență Personalizată</h4>
+                    <p>Consultanță dedicată pentru fiecare client</p>
+                </div>
+                <div class="why-item fade-up">
+                    <div class="why-icon"><i class="fas fa-star"></i></div>
+                    <h4>Rating Excelent</h4>
+                    <p>Peste 8.500 de clienți mulțumiți în toată țara</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <div class="flag-small">
+                        <span class="blue"></span>
+                        <span class="yellow"></span>
+                        <span class="red"></span>
+                    </div>
+                    SERVICE PERMIS DE CONDUCIRE <span>RO</span>
+                </div>
+                <div class="footer-phone">
+                    <i class="fas fa-phone-alt"></i>
+                    <a href="tel:+40762532022">+40 762 532 022</a>
+                    <span style="opacity:0.4;margin:0 6px;">|</span>
+                    <i class="fab fa-whatsapp" style="color:#25D366;"></i>
+                    <a href="https://wa.me/40762532022" target="_blank">WhatsApp</a>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-copy">
+                    &copy; 2026 <a href="#top">SERVICE PERMIS DE CONDUCIRE RO</a> — Toate drepturile rezervate.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== WHATSAPP FLOATING BUTTON ===== -->
+    <a href="https://wa.me/40762532022" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="tooltip">Scrie-ne pe WhatsApp!</span>
+    </a>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // ===== WHATSAPP BUTTONS (Mesaj in Romana) =====
+            const waNumber = '40762532022';
+            const waBase = 'https://wa.me/' + waNumber + '?text=';
+
+            document.querySelectorAll('.btn-get').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    // Mesaj personalizat in limba romana
+                    const message = 'Salut, aș dori să obțin un permis de conducere pentru Categoria ' +
+                        category + '.';
+                    const url = waBase + encodeURIComponent(message);
+                    window.open(url, '_blank');
+                });
+            });
+
+            // ===== COUNTER ANIMATION =====
+            const statNumbers = document.querySelectorAll('.stat-number');
+            let countersStarted = false;
+
+            function startCounters() {
+                if (countersStarted) return;
+                countersStarted = true;
+                statNumbers.forEach(function(el) {
+                    const target = parseInt(el.getAttribute('data-count'), 10);
+                    const suffix = el.closest('.stat-item').querySelector('.stat-label')?.textContent
+                        .includes('%') ? '%' : '';
+                    let current = 0;
+                    const increment = Math.ceil(target / 60);
+                    const timer = setInterval(function() {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = current + (suffix ? '' : '+');
+                        if (suffix) el.textContent = current + suffix;
+                    }, 25);
+                });
+            }
+
+            // ===== SCROLL REVEAL (Intersection Observer) =====
+            const fadeEls = document.querySelectorAll('.fade-up');
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        if (entry.target.closest('.hero-stats') || entry.target.closest('.hero')) {
+                            startCounters();
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            fadeEls.forEach(function(el) {
+                observer.observe(el);
+            });
+
+            const heroStats = document.querySelector('.hero-stats');
+            if (heroStats) {
+                const statsObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            startCounters();
+                        }
+                    });
+                }, { threshold: 0.3 });
+                statsObserver.observe(heroStats);
+            }
+
+            // ===== SMOOTH SCROLL =====
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        const offset = 80;
+                        const top = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
+                        window.scrollTo({ top: top, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            setTimeout(function() {
+                const heroRect = document.querySelector('.hero-stats')?.getBoundingClientRect();
+                if (heroRect && heroRect.top < window.innerHeight) {
+                    startCounters();
+                }
+            }, 400);
+
+        });
+    </script>
+
+</body>
+</html>
